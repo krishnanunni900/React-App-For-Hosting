@@ -1,0 +1,134 @@
+/* ---------- General ---------- */
+body {
+  background-color: #cdefec;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto; /* ✅ make vertical scroll normal */
+  scroll-behavior: smooth;
+}
+
+html, body {
+  height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ---------- Hero Section ---------- */
+.hero {
+  min-height: 100vh; /* ✅ use min-height, not fixed height */
+  background: linear-gradient(135deg, #e0baba, #5b5353);
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(166, 197, 199, 0.8);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ---------- Animated Shapes ---------- */
+.shape {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: move 2s infinite alternate;
+  z-index: 0;
+  pointer-events: none; /* ✅ prevent weird scroll/hover issues */
+}
+
+.shape1 {
+  background: #ffc107;
+  top: 10%;
+  left: 20%;
+}
+
+.shape2 {
+  background: #0dcaf0;
+  bottom: 15%;
+  right: 25%;
+}
+
+.shape3 {
+  background: #6f42c1;
+  top: 50%;
+  right: 10%;
+}
+
+/* ---------- Profile Image ---------- */
+.profile-img {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid transparent;
+  background: linear-gradient(135deg, #ffc107, #0dcaf0, #6f42c1) border-box;
+  box-shadow: 0 0 25px rgba(255, 193, 7, 0.5),
+              0 0 40px rgba(13, 202, 240, 0.4);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  z-index: 1;
+  position: relative;
+}
+
+.profile-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(255, 193, 7, 0.8),
+              0 0 50px rgba(13, 202, 240, 0.6);
+}
+
+/* ---------- Animation ---------- */
+@keyframes move {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-30px);
+  }
+}
+/* Resume Section */
+.resume-section {
+  background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+  color: #333;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+}
+
+.timeline li h5 {
+  font-weight: 600;
+  color: #222;
+}
+
+.timeline p {
+  margin: 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+
+/* ---------- Section Layout ---------- */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Prevent navbar overlap on small screens */
+.container {
+  overflow: hidden;
+}
